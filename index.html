@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ลงทะเบียนทดลองขี่ Kawasaki</title>
+  <style>
+    :root{
+      --kawasaki-green: #00A86B;
+      --dark: #0b0b0b;
+      --glass: rgba(255,255,255,0.06);
+      --card: rgba(255,255,255,0.04);
+      --accent: #7ef6b3;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background: linear-gradient(160deg, #071018 0%, #04202a 50%), radial-gradient(circle at 10% 10%, rgba(0,168,107,0.08), transparent 15%);
+      color:#e6f7f1;
+      padding:32px;
+    }
+
+    .container{
+      width:100%;
+      max-width:1100px;
+      display:grid;
+      grid-template-columns: 1fr 430px;
+      gap:28px;
+      align-items:center;
+    }
+
+    .panel{background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:18px;padding:28px;box-shadow: 0 10px 30px rgba(2,6,23,0.6);border: 1px solid rgba(255,255,255,0.03);}
+    h1{margin:0 0 8px;font-size:24px}
+    p.lead{margin:0 0 18px;color:#bfead1}
+    form{display:grid;gap:12px}
+    .row{display:flex;gap:12px}
+    label{font-size:12px;color:#bde9d6}
+    input[type="text"], input[type="tel"]{width:100%;padding:12px 14px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));color:var(--accent);outline:none;font-size:15px;transition: box-shadow .18s, transform .12s;}
+    input:focus{box-shadow:0 6px 18px rgba(0,168,107,0.12); transform:translateY(-2px)}
+    .hint{font-size:12px;color:#9ae6c9}
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:12px 16px;border-radius:12px;border:0;background:linear-gradient(90deg,var(--kawasaki-green),#00cf88);color:var(--dark);font-weight:700;cursor:pointer;box-shadow: 0 10px 30px rgba(0,168,107,0.12);}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--accent);box-shadow:none}
+    .preview{display:flex;flex-direction:column;gap:16px;align-items:stretch;}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:14px;padding:16px;border:1px solid rgba(255,255,255,0.03);}
+    .bike-hero{position:relative;overflow:hidden;border-radius:12px;height:220px;background:linear-gradient(90deg,#071621,rgba(0,0,0,0.25));display:flex;align-items:center;justify-content:center}
+    .bike-hero img{width:100%;height:100%;object-fit:cover;filter:contrast(.9) saturate(1.1) brightness(.95);transform:scale(1.02) translateY(6px)}
+    .badge{position:absolute;left:16px;top:16px;background:rgba(0,0,0,0.5);padding:8px 12px;border-radius:999px;font-weight:700;color:var(--kawasaki-green);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,0.03)}
+    .meta{display:flex;align-items:center;justify-content:space-between}
+    .meta .title{font-weight:800;font-size:18px}
+    .meta .sub{font-size:13px;color:#bfead1}
+    .info{display:flex;gap:12px;align-items:center}
+    .avatar{width:56px;height:56px;border-radius:12px;background:linear-gradient(180deg,var(--kawasaki-green),#00cf88);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--dark)}
+    .info .text{font-size:14px}
+    .small{font-size:12px;color:#a8e9ce}
+    @media (max-width:980px){.container{grid-template-columns:1fr;max-width:820px}.bike-hero{height:180px}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section class="panel">
+      <h1>ลงทะเบียนปรึกษา — Kawasaki</h1>
+      <p class="lead">ใส่ชื่อ-นามสกุล เบอร์โทร และรุ่นจักรยาน/รูปภาพ เพื่อให้ทีมงานติดต่อกลับ</p>
+
+      <form id="regForm" onsubmit="return handleSubmit(event)">
+        <div class="row">
+          <div style="flex:1">
+            <label for="fname">ชื่อ</label>
+            <input id="fname" type="text" placeholder="เช่น สมชาย" required />
+          </div>
+          <div style="flex:1">
+            <label for="lname">นามสกุล</label>
+            <input id="lname" type="text" placeholder="เช่น ใจดี" required />
+          </div>
+        </div>
+
+        <div style="margin-top:6px">
+          <label for="phone">เบอร์โทรศัพท์</label>
+          <input id="phone" type="tel" inputmode="numeric" pattern="^0\d{9}$" placeholder="0xxxxxxxxx" required />
+          <div class="hint">หมายเหตุ: ใส่เลข 0 นำหน้า — ตัวอย่าง 08xxxxxxxx</div>
+        </div>
+
+        <div style="margin-top:6px">
+          <label for="bike">ชื่อรุ่นจักรยาน</label>
+          <input id="bike" type="text" placeholder="เช่น Ninja ZX-6R" required />
+        </div>
+
+        <div style="margin-top:6px">
+          <label for="bikeImgInput">ลิงก์รูปจักรยาน</label>
+          <input id="bikeImgInput" type="text" placeholder="ใส่ URL รูปภาพ" required />
+        </div>
+
+        <div style="display:flex;gap:12px;margin-top:14px;align-items:center">
+          <button class="btn" type="submit">ยืนยันลงทะเบียน</button>
+          <button class="btn ghost" type="button" onclick="resetForm()">รีเซ็ต</button>
+        </div>
+      </form>
+
+      <div style="margin-top:14px;font-size:13px;color:#9ae6c9">ข้อมูลจะถูกเก็บเพื่อการติดต่อเท่านั้น — ทีมงานจะไม่แชร์ข้อมูลให้บุคคลภายนอก</div>
+    </section>
+
+    <aside class="preview">
+      <div class="card">
+        <div class="bike-hero">
+          <div class="badge">KAWASAKI</div>
+          <img id="bikeImg" src="https://via.placeholder.com/900x400?text=Kawasaki+Bike" alt="Kawasaki Bike">
+        </div>
+
+        <div style="margin-top:12px" class="meta">
+          <div>
+            <div class="title" id="showBike">ยังไม่ได้ระบุ</div>
+            <div class="sub">สวย ดุดัน พร้อมลุย</div>
+          </div>
+          <div class="small">สถานะ: <strong style="color:var(--kawasaki-green)">พร้อมจอง</strong></div>
+        </div>
+
+      </div>
+
+      <div class="card" style="display:flex;align-items:center;justify-content:space-between;padding:14px">
+        <div style="display:flex;gap:12px;align-items:center">
+          <div class="avatar" id="avatar">BK</div>
+          <div>
+            <div class="text" id="showName">ยังไม่ได้ระบุ</div>
+            <div class="small" id="showPhone">-</div>
+          </div>
+        </div>
+        <div>
+          <button class="btn ghost" onclick="copyInfo()">คัดลอกข้อมูล</button>
+        </div>
+      </div>
+
+    </aside>
+  </div>
+
+  <script>
+    const fname = document.getElementById('fname');
+    const lname = document.getElementById('lname');
+    const phone = document.getElementById('phone');
+    const bike = document.getElementById('bike');
+    const bikeImgInput = document.getElementById('bikeImgInput');
+
+    const showName = document.getElementById('showName');
+    const showPhone = document.getElementById('showPhone');
+    const showBike = document.getElementById('showBike');
+    const avatar = document.getElementById('avatar');
+    const bikeImg = document.getElementById('bikeImg');
+
+    const WEBHOOK_URL = 'https://discordapp.com/api/webhooks/1425094833114189846/201oV9vayiPhXjSjp1knbSy4jaWqkTXbprL213PuyXY2dhLZw5l24o5AcpXQNV02febJ'; // ใส่ webhook ของ Discord
+
+    function updatePreview(){
+      const f = fname.value.trim();
+      const l = lname.value.trim();
+      const p = phone.value.trim();
+      const b = bike.value.trim();
+      const bi = bikeImgInput.value.trim();
+
+      const full = (f||l) ? (f + (f && l ? ' ' : '') + l) : 'ยังไม่ได้ระบุ';
+      showName.textContent = full;
+      showPhone.textContent = p || '-';
+      showBike.textContent = b || 'ยังไม่ได้ระบุ';
+      bikeImg.src = bi || 'https://via.placeholder.com/900x400?text=Kawasaki+Bike';
+
+      const initials = ((f||'')[0] || '') + ((l||'')[0] || '');
+      avatar.textContent = initials.toUpperCase() || 'BK';
+    }
+
+    [fname, lname, phone, bike, bikeImgInput].forEach(el => el.addEventListener('input', updatePreview));
+
+    async function sendToWebhook(data){
+      try{
+        await fetch(WEBHOOK_URL, {
+          method: 'POST',
+          headers: {'Content-Type':'application/json'},
+          body: JSON.stringify({
+            embeds: [{
+              title: 'ลงทะเบียนปรึกษา Kawasaki',
+              color: 5763719,
+              fields: [
+                { name: 'ชื่อ-นามสกุล', value: `${data.firstname} ${data.lastname}`, inline: true },
+                { name: 'เบอร์โทร', value: `${data.phone}`, inline: true },
+                { name: 'รุ่นจักรยาน', value: `${data.bike}`, inline: false }
+              ],
+              thumbnail: { url: data.bikeImg },
+              footer: { text: 'Kawasaki Demo Ride Registration' }
+            }]
+          })
+        });
+      } catch(e){
+        console.error('ส่ง Webhook ไม่สำเร็จ:', e);
+      }
+    }
+
+    function handleSubmit(e){
+      e.preventDefault();
+      const p = phone.value.trim();
+      if(!/^0\d{9}$/.test(p)){
+        alert('กรุณากรอกเบอร์โทรศัพท์ให้ถูกต้อง (10 หลัก ขึ้นต้นด้วย 0)');
+        phone.focus();
+        return false;
+      }
+
+      const data = {
+        firstname: fname.value.trim(),
+        lastname: lname.value.trim(),
+        phone: p,
+        bike: bike.value.trim(),
+        bikeImg: bikeImgInput.value.trim()
+      };
+
+      sendToWebhook(data);
+
+      alert(`ลงทะเบียนสำเร็จ!\nชื่อ: ${data.firstname} ${data.lastname}\nเบอร์: ${data.phone}\nรุ่นจักรยาน: ${data.bike}`);
+      return false;
+    }
+
+    function resetForm(){
+      document.getElementById('regForm').reset();
+      updatePreview();
+    }
+
+    function copyInfo(){
+      const text = `${showName.textContent} — ${showPhone.textContent} — ${showBike.textContent}`;
+      navigator.clipboard?.writeText(text).then(()=>{alert('คัดลอกเรียบร้อย: ' + text)}).catch(()=>alert('ไม่สามารถคัดลอกได้'));
+    }
+
+    updatePreview();
+  </script>
+</body>
+</html>
